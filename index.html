@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berkas Latihan SNBT — Informatika UPN Veteran</title>
+<style>
+:root{
+  --bg:#efefea;
+  --surface:#ffffff;
+  --ink:#111210;
+  --ink2:#494a44;
+  --ink3:#6c6d63;
+  --rule:#cfcfc7;
+  --pen:#cc2607;
+  --pen-bright:#ff5f31;
+  --hi:#ffd84d;
+  --ok:#0e6b47;
+  --bad:#c0261a;
+  --display:'Anton','Bebas Neue',Impact,'Arial Narrow',sans-serif;
+  --serif:'DM Serif Display',Georgia,'Times New Roman',serif;
+  --sans:'Cantarell','Adwaita Sans','Liberation Sans',system-ui,-apple-system,sans-serif;
+  --mono:'Noto Sans Mono','DejaVu Sans Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16.5px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.sheet{max-width:1060px;margin:0 auto;padding:0 26px}
+a{color:inherit}
+::selection{background:var(--hi);color:var(--ink)}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+
+/* ---------- masthead (blok hitam) ---------- */
+.masthead{background:var(--ink);color:#f6f6f2;padding:26px 0 30px}
+.mast-meta{
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;
+  font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+  color:#b6b6ab;border-bottom:1px solid rgba(246,246,242,.35);padding-bottom:10px;
+}
+.mast-meta .stamp{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink);background:var(--hi);padding:3px 8px;transform:rotate(-2deg);
+  display:inline-block;font-weight:700;
+}
+.masthead h1{
+  font-family:var(--display);font-weight:400;text-transform:uppercase;
+  font-size:clamp(58px,13.4vw,168px);line-height:.85;letter-spacing:-.005em;
+  margin:22px 0 0;color:#f6f6f2;
+}
+.masthead h1 .l2{display:block;color:var(--pen-bright)}
+.masthead h1 em{font-style:normal;color:#f6f6f2}
+.masthead .lede{max-width:58ch;font-size:17.5px;color:#d8d8cc;margin:24px 0 0}
+.masthead .lede b{color:#f6f6f2;box-shadow:inset 0 -.5em 0 rgba(255,216,77,.35)}
+.mast-facts{
+  display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(246,246,242,.4);margin:28px 0 0;
+}
+.mast-facts > span{
+  padding:13px 15px;border-right:1px solid rgba(246,246,242,.4);
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b6b6ab;
+}
+.mast-facts > span:last-child{border-right:0}
+.mast-facts b{
+  display:block;font-family:var(--display);font-weight:400;font-size:32px;line-height:1;
+  letter-spacing:.01em;color:var(--hi);margin-bottom:7px;
+}
+@media(max-width:720px){
+  .mast-facts{grid-template-columns:repeat(2,1fr)}
+  .mast-facts > span:nth-child(2){border-right:0}
+  .mast-facts > span:nth-child(-n+2){border-bottom:1px solid rgba(246,246,242,.4)}
+}
+
+/* ---------- CTA di masthead ---------- */
+.mast-cta{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+.cta{
+  appearance:none;border:2px solid var(--hi);background:var(--hi);color:var(--ink);
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:700;padding:13px 22px;cursor:pointer;min-height:44px;transition:.12s;
+}
+.cta:hover{background:#fff;border-color:#fff}
+.cta.alt{background:transparent;color:#f6f6f2;border-color:rgba(246,246,242,.55)}
+.cta.alt:hover{background:#f6f6f2;color:var(--ink);border-color:#f6f6f2}
+
+/* ---------- nav ---------- */
+.navbar{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:2px solid var(--ink)}
+.navbar .sheet{display:flex;gap:0;flex-wrap:nowrap;overflow-x:auto;padding:8px 26px}
+.tabbtn{
+  appearance:none;background:none;border:0;border-right:1px solid var(--ink);
+  padding:11px 20px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink2);cursor:pointer;
+  display:flex;align-items:baseline;gap:8px;white-space:nowrap;
+}
+.tabbtn:hover{background:var(--hi);color:var(--ink)}
+.tabbtn.active{background:var(--ink);color:#fff}
+.tabbtn.active .num{color:var(--hi)}
+.tabbtn .num{color:var(--pen);font-weight:700}
+
+/* ---------- sections ---------- */
+.tab{display:none;padding:44px 0 20px;scroll-margin-top:62px}
+.tab.active{display:block}
+.prose{max-width:68ch}
+h2{
+  font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.2vw,44px);
+  line-height:1.04;letter-spacing:-.015em;margin:0 0 18px;text-wrap:balance;
+}
+h3{font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:-.01em;margin:34px 0 6px}
+p{margin:0 0 14px}
+.prose > p:first-of-type::first-letter{
+  font-family:var(--serif);float:left;font-size:3.4em;line-height:.84;
+  padding:.04em .1em 0 0;color:var(--pen);
+}
+.small{font-size:13.5px;color:var(--ink2)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.rule{height:1px;background:var(--rule);border:0;margin:38px 0}
+.rule-strong{height:2px;background:var(--ink);border:0;margin:42px 0 22px}
+b{font-weight:700}
+mark{background:var(--hi);padding:0 2px}
+code{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px solid var(--ink);padding:1px 5px}
+
+/* ---------- materi layout ---------- */
+.two{display:grid;grid-template-columns:1fr;gap:26px}
+@media(min-width:880px){
+  .two{grid-template-columns:190px minmax(0,1fr);gap:52px}
+  .toc{position:sticky;top:68px;align-self:start}
+}
+.toc-h{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:400;color:var(--ink2);margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink);
+}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+@media(min-width:880px){.toc ol{flex-direction:column;gap:10px}}
+.toc a{text-decoration:none;font-size:14.5px;color:var(--ink2);border-bottom:1px solid transparent;display:inline-flex;gap:8px}
+.toc a:hover{color:var(--ink);border-bottom-color:var(--pen)}
+.toc a span{font-family:var(--mono);font-size:11px;color:var(--pen);font-weight:700}
+
+/* ---------- tabel ---------- */
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin:24px 0 10px;background:var(--surface)}
+table.data caption{
+  text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink2);padding-bottom:9px;
+}
+table.data th{
+  text-align:left;font-family:var(--mono);font-weight:400;font-size:11px;
+  letter-spacing:.11em;text-transform:uppercase;
+  background:var(--ink);color:#fff;padding:8px 11px;
+}
+table.data td{border-bottom:1px solid var(--rule);padding:9px 11px;vertical-align:top}
+table.data tbody tr:nth-child(even){background:#f6f6f1}
+table.data td.n,table.data th.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- daftar tips ---------- */
+ul.tips{list-style:none;margin:8px 0 0;padding:0}
+ul.tips li{position:relative;padding-left:22px;margin-bottom:9px}
+ul.tips li::before{content:"";position:absolute;left:0;top:.65em;width:10px;height:2px;background:var(--pen)}
+ul.linklist{list-style:none;margin:0;padding:0}
+ul.linklist li{padding:7px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+
+/* ---------- latihan ---------- */
+.qwrap{max-width:74ch}
+.qbar{
+  display:flex;justify-content:space-between;gap:12px;align-items:baseline;
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);
+}
+.qbar .pos{color:var(--ink);font-variant-numeric:tabular-nums}
+.rule-thin{height:4px;background:var(--rule);margin:10px 0 28px}
+.rule-thin i{display:block;height:100%;background:var(--pen);width:0;transition:width .25s ease}
+h2.qtext{
+  font-family:var(--serif);font-size:clamp(23px,2.7vw,30px);line-height:1.28;
+  letter-spacing:-.005em;margin:0 0 24px;text-wrap:pretty;
+}
+.opts{display:flex;flex-direction:column}
+.opt{
+  appearance:none;display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;
+  background:var(--surface);border:1px solid var(--ink);border-bottom:0;
+  padding:13px 16px;font-family:var(--sans);font-size:16px;line-height:1.45;color:var(--ink);
+  cursor:pointer;transition:background .12s, transform .12s;
+}
+.opt:last-child{border-bottom:1px solid var(--ink)}
+.opt:hover:not(:disabled){background:var(--hi);transform:translateX(3px)}
+.opt .key{
+  font-family:var(--mono);font-size:12px;line-height:1.5;border:1px solid var(--ink);
+  min-width:26px;text-align:center;flex:none;margin-top:1px;background:var(--bg);
+}
+.opt .txt{flex:1}
+.opt .mark{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  display:none;flex:none;margin-top:2px;font-weight:700;
+}
+.opt:disabled{cursor:default}
+.opt.correct{background:#e4efe6;border-color:var(--ok)}
+.opt.correct .key{border-color:var(--ok);color:var(--ok);background:#fff}
+.opt.correct .mark{display:block;color:var(--ok)}
+.opt.wrong{background:#fae3dd;border-color:var(--bad)}
+.opt.wrong .key{border-color:var(--bad);color:var(--bad);background:#fff}
+.opt.wrong .mark{display:block;color:var(--bad)}
+
+.note{display:none;margin:24px 0 0;border:2px solid var(--ink);background:var(--surface)}
+.note.show{display:block}
+.note .lbl{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  background:var(--ink);color:var(--hi);padding:6px 12px;display:inline-block;font-weight:700;
+}
+#qExplText{padding:14px 16px 4px;font-size:16px}
+.note b{box-shadow:inset 0 -.5em 0 var(--hi)}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.btn{
+  appearance:none;border:2px solid var(--ink);background:var(--ink);color:#fff;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+  padding:13px 22px;cursor:pointer;min-height:44px;
+  transition:background .12s,color .12s,transform .12s;
+}
+.btn:hover:not(:disabled){background:var(--pen);border-color:var(--pen);color:#fff;transform:translateY(-1px)}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--hi);border-color:var(--ink);color:var(--ink)}
+.kbd{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+
+.result{display:none;margin-top:50px;border-top:2px solid var(--ink);padding-top:0}
+.result.show{display:block}
+.score{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:16px 0 6px}
+.score .big{
+  font-family:var(--display);font-weight:400;font-size:clamp(64px,12vw,136px);
+  line-height:.84;letter-spacing:-.01em;color:var(--pen);
+}
+.score .of{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2);padding-bottom:10px}
+
+/* ---------- rencana ---------- */
+.plan-head{max-width:68ch}
+.planbar{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  margin:28px 0 24px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);
+}
+.planbar .cnt{font-family:var(--mono);font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink)}
+.planbar .bar{flex:1;min-width:140px;height:10px;background:var(--rule);display:block}
+.planbar .bar i{display:block;height:100%;width:0;background:var(--pen);transition:width .2s}
+.week{border:1px solid var(--ink);background:var(--surface);margin-bottom:18px}
+.week-head{display:flex;align-items:baseline;gap:14px;padding:12px 16px;background:var(--ink);color:#fff}
+.week-head .wknum{font-family:var(--display);font-size:26px;line-height:1;letter-spacing:.03em;color:var(--hi);flex:none}
+.week-head h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.15;margin:0;color:#fff}
+.target{font-size:14.5px;color:var(--ink2);padding:11px 16px;border-bottom:1px dashed var(--rule);font-style:italic}
+.day{display:flex;align-items:flex-start;gap:12px;padding:11px 16px;border-bottom:1px solid var(--rule)}
+.day:last-child{border-bottom:0}
+.day input[type=checkbox]{
+  appearance:none;width:20px;height:20px;flex:none;margin:1px 0 0;cursor:pointer;
+  border:2px solid var(--ink);background:var(--bg);position:relative;
+}
+.day input[type=checkbox]:hover{background:var(--hi)}
+.day input[type=checkbox]:checked{background:var(--ink)}
+.day input[type=checkbox]:checked::after{
+  content:"";position:absolute;left:5px;top:2px;width:7px;height:11px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+.day label{cursor:pointer;flex:1;font-size:15.5px;line-height:1.45}
+.day .dname{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--pen);display:inline-block;min-width:72px;margin-right:8px;font-weight:700;
+}
+.day .hr{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);white-space:nowrap;flex:none;padding-top:3px}
+.day.done label{color:var(--ink3);text-decoration:line-through;text-decoration-thickness:1px}
+.day.done .dname{color:var(--ink3)}
+@media(max-width:560px){
+  .day{flex-wrap:wrap;gap:8px}
+  .day .hr{width:100%;padding-left:32px}
+}
+
+/* ---------- kampus ---------- */
+.campus{margin-top:8px}
+.campus h3{margin-top:28px}
+.campus + .campus{border-top:1px solid var(--rule);padding-top:4px}
+
+/* ---------- footer ---------- */
+footer{border-top:2px solid var(--ink);margin-top:56px;padding:16px 0 44px;background:var(--surface)}
+footer .sheet{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2)}
+
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="sheet">
+    <div class="mast-meta">
+      <span>Berkas latihan · SNBT</span>
+      <span class="stamp">Edisi 01 · gratis</span>
+      <span>Target: Informatika UPN Veteran</span>
+    </div>
+    <h1>Latihan <span class="l2">SNBT<em>.</em></span></h1>
+    <p class="lede">Soal pilihan ganda dengan pembahasan yang ditulis kayak ngajarin adik sendiri: langkahnya kecil-kecil, angkanya ditulis semua. Salah itu bagian dari prosesnya.</p>
+    <div class="mast-cta">
+      <button class="cta" data-goto="latihan">Mulai latihan soal →</button>
+      <button class="cta alt" data-goto="rencana">Lihat rencana 12 minggu</button>
+    </div>
+    <div class="mast-facts">
+      <span><b id="factSoal">41</b> soal</span>
+      <span><b>7</b> subtes</span>
+      <span><b>12</b> minggu rencana</span>
+      <span><b>195</b> menit hari-H</span>
+    </div>
+  </div>
+</header>
+
+<div class="navbar">
+  <div class="sheet">
+    <button class="tabbtn active" data-tab="belajar"><span class="num">01</span> Materi</button>
+    <button class="tabbtn" data-tab="latihan"><span class="num">02</span> Latihan soal</button>
+    <button class="tabbtn" data-tab="rencana"><span class="num">03</span> Rencana 12 minggu</button>
+    <button class="tabbtn" data-tab="info"><span class="num">04</span> Kampus</button>
+  </div>
+</div>
+
+<main class="sheet">
+
+  <!-- ============ 01 MATERI ============ -->
+  <section class="tab active" id="belajar">
+    <div class="two">
+      <nav class="toc" aria-label="Daftar isi">
+        <div class="toc-h">Daftar isi</div>
+        <ol>
+          <li><a href="#apa"><span>1</span>SNBT itu apa</a></li>
+          <li><a href="#cara"><span>2</span>Cara ngerjain</a></li>
+          <li><a href="#waktu"><span>3</span>Strategi waktu</a></li>
+          <li><a href="#informatika"><span>4</span>Nyambung ke Informatika</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <h2 id="apa">SNBT itu tes apa, sih?</h2>
+        <p>Bayangin kamu mau masuk sekolah besar. Ada tes masuk yang isinya logika, baca, angka, dan bahasa Inggris. Itu SNBT: Seleksi Nasional Berdasarkan Tes, dipakai hampir semua PTN, termasuk UPN Veteran.</p>
+        <p>Nilai SNBT tidak keluar dari hafalan rumus. Dia ngukur cara kamu mikir dan cara kamu baca. Karena itu nilainya bisa dilatih, dan latihan itu yang bikin beda antara anak yang nilainya 450 dan 650.</p>
+
+        <table class="data">
+          <caption>7 subtes yang diujikan, satu hari, total 195 menit</caption>
+          <thead><tr><th style="width:46%">Subtes</th><th style="width:16%">Jumlah soal</th><th style="width:16%">Waktu</th><th>Isinya</th></tr></thead>
+          <tbody>
+            <tr><td>Penalaran Umum</td><td class="n">30</td><td class="n">30 mnt</td><td>logika, analogi, silogisme</td></tr>
+            <tr><td>Pengetahuan &amp; Pemahaman Umum</td><td class="n">20</td><td class="n">15 mnt</td><td>makna kata, ejaan, kalimat</td></tr>
+            <tr><td>Pemahaman Bacaan &amp; Menulis</td><td class="n">20</td><td class="n">25 mnt</td><td>perbaiki kalimat dan paragraf</td></tr>
+            <tr><td>Pengetahuan Kuantitatif</td><td class="n">20</td><td class="n">20 mnt</td><td>aljabar, peluang, statistika</td></tr>
+            <tr><td>Literasi Bahasa Indonesia</td><td class="n">30</td><td class="n">45 mnt</td><td>baca teks panjang</td></tr>
+            <tr><td>Literasi Bahasa Inggris</td><td class="n">20</td><td class="n">20 mnt</td><td>teks dan tata bahasa Inggris</td></tr>
+            <tr><td>Penalaran Matematika</td><td class="n">20</td><td class="n">40 mnt</td><td>soal cerita sehari-hari</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Skor tiap subtes 0–1000. Tidak ada nilai di bawah nol, dan tidak ada pengurangan nilai kalau jawabanmu salah.</p>
+
+        <hr class="rule">
+        <h2 id="cara">Cara ngerjain tiap tipe soal</h2>
+
+        <h3>Penalaran Umum</h3>
+        <ul class="tips">
+          <li>Baca pelan-pelan, lalu tandai kata kuncinya: <b>semua</b>, <b>sebagian</b>, <b>jika… maka</b>.</li>
+          <li>Jawab sesuai teks, walaupun menurut perasaanmu aneh. Perasaan sering salah, teks tidak.</li>
+          <li>Kalau pusing, gambar hubungannya di kertas. Otak lebih gampang lihat gambar daripada kalimat panjang.</li>
+        </ul>
+
+        <h3>Penalaran Matematika</h3>
+        <ul class="tips">
+          <li>Soal cerita = ubah jadi angka dulu. “3 apel + 2 apel” tulis jadi 3 + 2.</li>
+          <li>Tiap soal cerita punya dua baris yang wajib kamu tulis: <b>diketahui</b> dan <b>dicari</b>. Habis itu biasanya gampang.</li>
+          <li>Cari kata kunci operasinya: “tiap”, “per”, “selisih”, “sisa”, “total”.</li>
+        </ul>
+
+        <h3>Literasi Bahasa Indonesia &amp; Inggris</h3>
+        <ul class="tips">
+          <li>Baca pertanyaannya dulu, baru teksnya. Jadi kamu tahu sedang cari apa.</li>
+          <li>Ide pokok biasanya di kalimat pertama atau terakhir tiap paragraf.</li>
+          <li>Jawaban yang terlalu ekstrem (“semua orang pasti”, “tidak pernah”) biasanya salah.</li>
+          <li>Kata <i>but</i>, <i>however</i>, <i>although</i> artinya ada bantahan. Kalimat sesudahnya sering jadi inti.</li>
+        </ul>
+
+        <hr class="rule">
+        <h2 id="waktu">Strategi waktu</h2>
+        <ul class="tips">
+          <li>Jangan stuck. Dua menit tidak ketemu, tandai, lanjut. Balik lagi kalau masih ada waktu.</li>
+          <li>Tidak ada pengurangan nilai salah, jadi semua soal harus terjawab, walau menebak.</li>
+          <li>Bahasa Inggris adalah tabungan poin tercepat: kosakata dan pola kalimat terbatas dan sering muncul lagi.</li>
+          <li>20 menit setiap hari lebih ampuh daripada 3 jam sekali seminggu.</li>
+        </ul>
+
+        <hr class="rule">
+        <h2 id="informatika">Hubungannya sama Informatika</h2>
+        <p>Informatika itu belajar bikin program, ngurus data, dan bikin komputer kerja buat orang. Bahan bakarnya: logika (Penalaran Umum), matematika dasar (Penalaran Matematika), dan bahasa Inggris (dokumentasi dan kode banyak yang berbahasa Inggris).</p>
+        <p>Ketiganya ada di SNBT. Jadi apa yang kamu latih di halaman ini bukan sekadar buat tes: itu bahan dasar kuliahnya.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 02 LATIHAN ============ -->
+  <section class="tab" id="latihan">
+    <div class="qwrap">
+      <div class="qbar">
+        <span id="qCat">soal</span>
+        <span class="pos" id="qCounter">01 / 541 / 41</span>
+      </div>
+      <div class="rule-thin"><i id="qProg"></i></div>
+      <h2 class="qtext" id="qText">memuat soal…</h2>
+      <div class="opts" id="qOpts"></div>
+
+      <div class="note" id="qExpl">
+        <div class="lbl">Penjelasan</div>
+        <div id="qExplText"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="nextBtn" disabled>Lanjut</button>
+        <button class="btn ghost" id="resetBtn">Ulang dari soal 1</button>
+        <span class="kbd">pencet 1–4 buat milih jawaban, Enter buat lanjut</span>
+      </div>
+
+      <div class="result" id="resultCard">
+        <div class="qbar"><span>Hasil</span><span class="pos" id="resOf"></span></div>
+        <div class="rule-thin"><i style="width:100%"></i></div>
+        <div class="score">
+          <div class="big" id="finalScore">0%</div>
+          <div class="of" id="finalMsg"></div>
+        </div>
+        <h3>Bagian mana yang perlu ditambah</h3>
+        <table class="data">
+          <thead><tr><th>Bagian</th><th>Benar</th><th>Total</th><th>Persen</th></tr></thead>
+          <tbody id="catBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 RENCANA ============ -->
+  <section class="tab" id="rencana">
+    <div class="plan-head">
+      <h2>Rencana 12 minggu</h2>
+      <p>15 sampai 30 menit sehari, enam hari seminggu, Minggu libur. Kotaknya dicentang kalau sudah dikerjakan; centangnya tersimpan di browser ini.</p>
+      <p class="small">Tiga aturan: (1) bolos satu hari tidak apa-apa, bolos dua hari berturut-turut itu yang bahaya; (2) 20 menit tiap hari lebih bagus daripada 3 jam sekali seminggu; (3) kalau soal di halaman ini sudah habis, ulangi yang pernah salah: itu bagian yang paling menaikkan nilai.</p>
+    </div>
+    <div class="planbar">
+      <span class="cnt" id="planCount">0 / 72 tugas</span>
+      <span class="bar"><i id="planProg"></i></span>
+      <button class="btn ghost" id="planReset" style="padding:7px 14px;font-size:13.5px">Reset centang</button>
+    </div>
+    <div id="planList"></div>
+  </section>
+
+  <!-- ============ 04 KAMPUS ============ -->
+  <section class="tab" id="info">
+    <div class="prose">
+      <h3 style="margin-top:0">Jadwal resmi SNBP 2027</h3>
+      <table class="data">
+        <caption>SNPMB 2027 — semua ditutup pukul 15.00 WIB</caption>
+        <thead><tr><th>Tahap</th><th class="n">Tanggal</th></tr></thead>
+        <tbody>
+          <tr><td>Pengumuman kuota sekolah</td><td class="n">29 Des 2026</td></tr>
+          <tr><td>Masa sanggah kuota</td><td class="n">29 Des 2026 – 15 Jan 2027</td></tr>
+          <tr><td>Registrasi akun sekolah</td><td class="n">4 – 22 Jan 2027</td></tr>
+          <tr><td>Pengisian PDSS oleh sekolah</td><td class="n">4 Jan – 1 Feb 2027</td></tr>
+          <tr><td>Registrasi akun siswa</td><td class="n">13 Jan – 16 Feb 2027</td></tr>
+          <tr><td>Pendaftaran SNBP</td><td class="n">2 – 16 Feb 2027</td></tr>
+          <tr><td>Pengumuman hasil</td><td class="n">30 Mar 2027</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Kuota siswa eligible: akreditasi A = 40%, B = 30%, C = 20%. Sekolah yang mengisi PDSS lewat e-Rapor lengkap dapat tambahan 5%.</p>
+
+      <h2>Peta peluang: negeri mana yang realistis</h2>
+      <p>Ini pakai angka resmi SNPMB terakhir (SNBP 2026). Angka SNBP 2027 belum keluar, tapi polanya mirip. Kolom peluang = kursi dibagi peminat tahun yang sama, jadi cuma gambaran seberapa ramai rebutannya, bukan peluang kamu pribadi.</p>
+
+      <table class="data">
+        <caption>SNBP 2026 — semua jenjang D4/S1 (setara sarjana). Peminat = SNBP 2025</caption>
+        <thead><tr><th>Prodi</th><th>Kampus</th><th class="n">Kursi</th><th class="n">Peminat</th><th class="n">Peluang</th></tr></thead>
+        <tbody>
+          <tr><td>S1 Informatika</td><td>UPN Veteran Jakarta (DKI)</td><td class="n">42</td><td class="n">930</td><td class="n">4,5%</td></tr>
+          <tr><td>S1 Sistem Informasi</td><td>UPN Veteran Jakarta (DKI)</td><td class="n">42</td><td class="n">1.132</td><td class="n">3,7%</td></tr>
+          <tr><td>S1 Pendidikan Teknik Informatika &amp; Komputer</td><td>UNJ (DKI)</td><td class="n">17</td><td class="n">325</td><td class="n">5,2%</td></tr>
+          <tr><td>S1 Sistem Informasi</td><td>UNSIKA Karawang (Jabar)</td><td class="n">33</td><td class="n">461</td><td class="n">7,2%</td></tr>
+          <tr><td>S1 Informatika</td><td>UNSIKA Karawang (Jabar)</td><td class="n">38</td><td class="n">650</td><td class="n">5,8%</td></tr>
+          <tr><td>D4 Teknik Multimedia &amp; Jaringan</td><td>Politeknik Negeri Jakarta (Depok)</td><td class="n">18</td><td class="n">423</td><td class="n">4,3%</td></tr>
+          <tr><td>D4 Broadband Multimedia</td><td>Politeknik Negeri Jakarta (Depok)</td><td class="n">10</td><td class="n">146</td><td class="n">6,8%</td></tr>
+          <tr><td>D4 Teknik Informatika</td><td>Politeknik Negeri Jakarta (Depok)</td><td class="n">18</td><td class="n">1.008</td><td class="n">1,8%</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Kursi = daya tampung SNBP 2026. Peminat = jumlah pendaftar SNBP 2025.</p>
+
+      <div class="campus">
+        <h3>Aturan 2 pilihan SNBP (sering salah paham)</h3>
+        <ul class="tips">
+          <li>Boleh pilih <b>2 prodi</b>, dari satu PTN atau dua PTN berbeda.</li>
+          <li>Kalau pilih 2, <b>salah satunya wajib di PTN provinsi sekolahmu</b>. Sekolahmu di DKI, jadi satu pilihan harus kampus DKI (UPN Veteran Jakarta cocok). Pilihan kedua bebas di provinsi mana pun.</li>
+          <li>Kalau pilih 1 saja, boleh ke PTN mana pun.</li>
+          <li><b>Kalau lolos SNBP, kamu tidak bisa ikut SNBT dan mandiri</b> tahun itu. Jadi jangan pasang prodi yang sebenarnya kamu ogah.</li>
+          <li>SNBP bukan ujian: yang dinilai peringkat rapor (kuota siswa eligible dari sekolah, akreditasi A = 40% siswa) plus nilai TKA. Kalau namamu tidak masuk daftar eligible, pilihanmu tidak terpakai.</li>
+        </ul>
+      </div>
+
+      <div class="campus">
+        <h3>Satuan yang masuk akal buat lulusan SMK bidang TI</h3>
+        <ul class="tips">
+          <li><b>Pasangan agresif</b>: UPNVJ S1 Informatika (DKI) + UNSIKA S1 Sistem Informasi (Karawang). Satu di DKI jadi sah, keduanya sarjana.</li>
+          <li><b>Pasangan realistis</b>: UPNVJ S1 Sistem Informasi (DKI) + PNJ D4 Teknik Multimedia dan Jaringan (Depok). D4 setara S1 secara jenjang.</li>
+          <li><b>D3 cuma untuk SNBT/mandiri</b>: kalau lolos SNBP di D3 kamu terkunci setahun, jadi jangan pasang di SNBP.</li>
+          <li><b>Jalur utama tetap SNBT</b>: 2 pilihan, satu tinggi satu aman. Kalau SNBP gagal, ini yang dipakai.</li>
+          <li><b>Mandiri</b>: UPNVJ punya SEMA (nilai UTBK + tes bela negara). Jadi skor UTBK tetap berguna walau SNBP lewat.</li>
+        </ul>
+      </div>
+
+      <hr class="rule">
+      <h3>Angka yang perlu dicek sendiri</h3>
+      <ul class="linklist">
+        <li>Pengumuman SNBT: <code>snpmb.bppp.kemdikbud.go.id</code></li>
+        <li>UPN Veteran Jakarta: <code>penmaru.upnvj.ac.id</code></li>
+        <li>UPN Veteran Yogyakarta: <code>pmb.upnyk.ac.id</code></li>
+      </ul>
+      <p class="small">SNPMB tidak menerbitkan skor minimal per prodi. Angka “passing grade” yang beredar di internet itu hitungan orang lain, bukan patokan resmi.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="sheet">
+    <span>Berkas latihan pribadi</span>
+    <span>Data kampus dan jadwal: cek laman resmi SNPMB</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- data soal ---------- */
+const SOAL = [
+  /* ---- Penalaran Umum ---- */
+  {cat:"Penalaran Umum", q:"Semua mahasiswa Informatika belajar logika. Rina adalah mahasiswa Informatika. Maka...",
+   opts:["Rina pasti belajar logika","Rina mungkin tidak belajar logika","Rina belajar semua pelajaran","Tidak bisa disimpulkan"],
+   ans:0,
+   exp:"Ini kayak susunan kotak. Kotak besar = semua mahasiswa Informatika. Isinya = orang yang belajar logika. Rina ada DI DALAM kotak itu, jadi Rina pasti belajar logika. Udah, gitu aja."},
+
+  {cat:"Penalaran Umum", q:"Sebagian siswa suka matematika. Semua yang suka matematika rajin. Maka kesimpulan yang tepat...",
+   opts:["Semua siswa rajin","Sebagian siswa rajin","Semua siswa suka matematika","Tidak ada siswa yang rajin"],
+   ans:1,
+   exp:"Lihat: cuma 'sebagian' siswa yang suka matematika. Yang suka matematika itu rajin. Jadi yang rajin juga cuma 'sebagian' dari siswa (yaitu yang suka matematika tadi). Bukan semua! Kayak: sebagian anak punya kucing, semua anak yang punya kucing sayang hewan → sebagian anak sayang hewan."},
+
+  {cat:"Penalaran Umum", q:"Jika hujan turun, Budi membawa payung. Hari ini Budi tidak membawa payung. Maka...",
+   opts:["Hujan turun","Tidak hujan","Budi lupa payung","Budi suka hujan"],
+   ans:1,
+   exp:"Kalau hujan → pasti bawa payung. Sekarang dia TIDAK bawa payung. Berarti hujan TIDAK turun. Karena kalau hujan, dia pasti bawa. Sederhananya: penyebabnya gak ada, jadi akibatnya gak ada."},
+
+  {cat:"Penalaran Umum", q:"Pola: 2, 4, 8, 16, ... angka berikutnya?",
+   opts:["18","24","32","20"],
+   ans:2,
+   exp:"Tiap angka dikali 2. 2×2=4, 4×2=8, 8×2=16. Lanjut: 16×2 = 32. Kayak uang yang selalu digandakan tiap hari."},
+
+  {cat:"Penalaran Umum", q:"Pola: 1, 4, 9, 16, ... angka berikutnya?",
+   opts:["20","25","24","30"],
+   ans:1,
+   exp:"Itu bilangan kuadrat (angka dikali dirinya sendiri): 1×1=1, 2×2=4, 3×3=9, 4×4=16. Berikutnya 5×5 = 25."},
+
+  {cat:"Penalaran Umum", q:"Andi lebih tinggi dari Budi. Budi lebih tinggi dari Cici. Siapa paling pendek?",
+   opts:["Andi","Budi","Cici","Sama semua"],
+   ans:2,
+   exp:"Urutin dari tinggi ke pendek: Andi > Budi > Cici. Jadi Cici yang paling pendek. Kayak urutan tangga: Andi paling atas, Cici paling bawah."},
+
+  /* ---- Penalaran Matematika ---- */
+  {cat:"Penalaran Matematika", q:"3 apel harganya Rp6.000. Berapa harga 5 apel?",
+   opts:["Rp8.000","Rp10.000","Rp9.000","Rp12.000"],
+   ans:1,
+   exp:"Cari harga 1 apel dulu: 6.000 ÷ 3 = 2.000. Lalu 5 apel: 5 × 2.000 = Rp10.000. Selalu cari 'harga satuannya' dulu ya!"},
+
+  {cat:"Penalaran Matematika", q:"Sebuah mobil berjalan 60 km/jam selama 2 jam. Berapa jarak yang ditempuh?",
+   opts:["30 km","90 km","120 km","60 km"],
+   ans:2,
+   exp:"Jarak = kecepatan × waktu. 60 × 2 = 120 km. Bayangin tiap jam jalan 60 km, 2 jam berarti 60+60 = 120."},
+
+  {cat:"Penalaran Matematika", q:"Rata-rata 4 bilangan adalah 10. Jika satu bilangan bernilai 4, berapa rata-rata 3 bilangan lainnya?",
+   opts:["12","10","8","14"],
+   ans:0,
+   exp:"Total 4 bilangan = 4 × 10 = 40. Kurangi angka 4 → sisa 36 untuk 3 bilangan. Rata-ratanya = 36 ÷ 3 = 12. Kayak bagi kue: total 40, satu potong 4, sisanya dibagi 3."},
+
+  {cat:"Penalaran Matematika", q:"Jika x + 5 = 12, maka 2x =?",
+   opts:["7","14","24","12"],
+   ans:1,
+   exp:"Cari x dulu: x = 12 − 5 = 7. Lalu 2x = 2 × 7 = 14. Pelan-pelan, satu langkah satu langkah."},
+
+  {cat:"Penalaran Matematika", q:"Diskon 20% untuk baju Rp50.000. Berapa yang dibayar?",
+   opts:["Rp30.000","Rp35.000","Rp40.000","Rp45.000"],
+   ans:2,
+   exp:"Diskon = 20% × 50.000 = 10.000. Bayar = 50.000 − 10.000 = Rp40.000. Atau langsung: bayar 80% → 0,8 × 50.000 = 40.000."},
+
+  {cat:"Penalaran Matematika", q:"Perbandingan umur A:B = 2:3. Jika umur A 10 tahun, umur B?",
+   opts:["12","15","18","20"],
+   ans:1,
+   exp:"A itu 2 bagian = 10, berarti 1 bagian = 5. B itu 3 bagian = 3 × 5 = 15 tahun. Kayak bagi permen: tiap 'bagian' isinya 5."},
+
+  /* ---- Literasi Bahasa Indonesia ---- */
+  {cat:"Literasi Bahasa Indonesia", q:"'Membaca buku setiap hari dapat meningkatkan kemampuan berpikir kritis. Selain itu, membaca juga memperkaya kosakata dan memperluas wawasan.' Ide pokok paragraf ini adalah...",
+   opts:["Membaca buku memperkaya kosakata","Manfaat membaca buku setiap hari","Cara membaca buku dengan cepat","Membaca buku itu membosankan"],
+   ans:1,
+   exp:"Kalimat pertama bilang 'membaca tiap hari meningkatkan berpikir kritis'. Kalimat kedua nambah: kosakata & wawasan. Semuanya tentang MANFAAT MEMBACA. Jadi ide pokoknya itu. Ide pokok biasanya di kalimat pertama."},
+
+  {cat:"Literasi Bahasa Indonesia", q:"Kata 'namun' dalam sebuah kalimat biasanya menunjukkan...",
+   opts:["Penambahan informasi","Pertentangan/pengecualian","Urutan waktu","Sebab-akibat"],
+   ans:1,
+   exp:"'Namun' itu kayak 'tapi'. Dia mementalkan apa yang disebut sebelumnya. Contoh: 'Dia rajin, namun nilainya jelek.' Ada pertentangan kan?"},
+
+  {cat:"Literasi Bahasa Indonesia", q:"Kalimat manakah yang paling efektif?",
+   opts:["Para siswa-siswa sedang belajar bersama","Para siswa sedang belajar bersama","Siswa-siswa para sedang belajar","Belajar bersama para sedang siswa"],
+   ans:1,
+   exp:"Kata 'para' dan '-siswa-siswa' artinya sama-sama banyak, jadi gak perlu dobel (tapi-tapi). Cukup 'para siswa' ATAU 'siswa-siswa'. Pilih yang gak dobel."},
+
+  /* ---- Literasi Bahasa Inggris ---- */
+  {cat:"Literasi Bahasa Inggris", q:"'Although it was raining, they went to the park.' What does 'Although' show?",
+   opts:["A reason","A contrast","A result","A time"],
+   ans:1,
+   exp:"'Although' = walaupun / meskipun. Hujan tapi tetap ke taman → ada pertentangan (contrast). Ingat: although/but/however = bantahan."},
+
+  {cat:"Literasi Bahasa Inggris", q:"The word 'it' in 'The cat is fat. It eats a lot.' refers to...",
+   opts:["a lot","the cat","eats","fat"],
+   ans:1,
+   exp:"'It' menggantikan sesuatu yang sudah disebut sebelumnya. Sebelumnya disebut 'The cat' (kucing jantan/umum). Jadi 'it' = the cat. Kalau bingung, cari kata benda terdekat yang cocok."},
+
+  {cat:"Literasi Bahasa Inggris", q:"Choose the correct sentence:",
+   opts:["She go to school every day","She goes to school every day","She going to school every day","She gone to school every day"],
+   ans:1,
+   exp:"Untuk 'she' (orang ketiga tunggal), kata kerjanya tambah -s di present tense: she goes. Kayak 'he plays', 'she eats'. Jangan lupa tambah '-s'."},
+
+  {cat:"Literasi Bahasa Inggris", q:"'The book is very interesting.' The opposite of 'interesting' is...",
+   opts:["Exciting","Boring","Funny","Happy"],
+   ans:1,
+   exp:"Interesting = menarik/menyenangkan. Lawannya boring = membosankan. Sinonimnya exciting/fun. Bedakan lawan (opposite) dan sama (similar)."},
+
+  {cat:"Literasi Bahasa Inggris", q:"In 'If you study hard, you will pass the test.', the sentence shows...",
+   opts:["A cause and effect","A question","A command","A greeting"],
+   ans:0,
+   exp:"Kalau belajar keras → akan lulus. Itu hubungan sebab-akibat (cause and effect). 'If' di sini = kalau. Belajar = sebab, lulus = akibat."},
+
+  /* ---- Tambahan: Penalaran Umum ---- */
+  {cat:"Penalaran Umum", q:"Negasi (ingkaran) dari 'Semua siswa membawa buku' adalah...",
+   opts:["Semua siswa tidak membawa buku","Ada siswa yang tidak membawa buku","Tidak ada siswa yang membawa buku","Sebagian siswa membawa buku"],
+   ans:1,
+   exp:"'Semua' itu gampang dibantah: cukup cari SATU anak yang gak bawa buku. Jadi bantahannya = 'ada siswa yang tidak membawa buku'. Bayangin: kamu bilang 'semua anak suka es krim', terus ada 1 anak gak suka → berarti kamu salah."},
+
+  {cat:"Penalaran Umum", q:"Jika rajin belajar, maka lulus ujian. Rina lulus ujian. Maka...",
+   opts:["Rina pasti rajin belajar","Rina mungkin rajin, tapi belum tentu","Rina tidak rajin belajar","Rina pasti pintar"],
+   ans:1,
+   exp:"Hati-hati jebakan! 'Rajin → lulus' bukan berarti 'lulus → rajin'. Bisa aja Rina lulus karena hoki atau soalnya gampang. Jadi belum tentu."},
+
+  {cat:"Penalaran Umum", q:"GURU : MENGAJAR = DOKTER : ...",
+   opts:["Mengobati","Rumah sakit","Pasien","Sakit"],
+   ans:0,
+   exp:"Guru kerjanya mengajar. Dokter kerjanya mengobati. Sama-sama 'pekerjaan yang dilakukan'. Rumah sakit itu tempat, pasien itu orang, sakit itu keadaan."},
+
+  {cat:"Penalaran Umum", q:"Lima anak berbaris. Ani paling depan. Budi tepat di belakang Ani. Citra paling belakang. Siapa yang nomor 2?",
+   opts:["Ani","Budi","Citra","Tidak tahu"],
+   ans:1,
+   exp:"Ani nomor 1. Budi TEPAT di belakang Ani → nomor 2. Citra paling belakang (nomor 5). Jadi nomor 2 = Budi. Gambar barisannya di kertas biar gampang!"},
+
+  {cat:"Penalaran Umum", q:"Data menunjukkan saat harga bensin naik, harga cabai juga naik. Kesimpulan paling tepat...",
+   opts:["Bensin naik menyebabkan cabai mahal","Kenaikan keduanya bisa disebabkan hal lain, belum tentu saling sebab","Cabai selalu lebih mahal dari bensin","Harga bensin tidak pernah turun"],
+   ans:1,
+   exp:"Dua barang naik bersamaan belum tentu satu penyebab yang lain. Bisa jadi karena musim, ongkos kirim, atau hal lain. Yang aman: belum tentu saling sebab."},
+
+  {cat:"Penalaran Umum", q:"Pola: 1, 3, 6, 10, 15, ... angka berikutnya?",
+   opts:["18","20","21","25"],
+   ans:2,
+   exp:"Lihat bedanya: +2, +3, +4, +5. Berikutnya +6, jadi 15 + 6 = 21. Tambahannya selalu nambah 1."},
+
+  /* ---- Tambahan: Penalaran Matematika ---- */
+  {cat:"Penalaran Matematika", q:"Berapa 25% dari 240?",
+   opts:["40","50","60","80"],
+   ans:2,
+   exp:"25% itu sama dengan 1/4. Jadi 240 ÷ 4 = 60. Kalau 50% tinggal dibagi 2, 10% dibagi 10."},
+
+  {cat:"Penalaran Matematika", q:"Kamu jalan 120 km dengan kecepatan 40 km/jam. Berapa lama waktunya?",
+   opts:["2 jam","3 jam","4 jam","1,5 jam"],
+   ans:1,
+   exp:"Waktu = jarak ÷ kecepatan = 120 ÷ 40 = 3 jam. Cek: tiap jam jalan 40 km, 3 jam = 120 km. Cocok!"},
+
+  {cat:"Penalaran Matematika", q:"Jika 3x − 7 = 20, maka x =?",
+   opts:["7","9","11","13"],
+   ans:1,
+   exp:"Pindahin angka pelan-pelan. 3x = 20 + 7 = 27. Lalu x = 27 ÷ 3 = 9. Cek: 3×9 − 7 = 27 − 7 = 20 ."},
+
+  {cat:"Penalaran Matematika", q:"Sebuah dadu dilempar sekali. Peluang muncul angka lebih dari 4 adalah...",
+   opts:["1/6","1/3","1/2","2/3"],
+   ans:1,
+   exp:"Angka lebih dari 4 = 5 dan 6 → ada 2 angka. Total sisi dadu 6. Jadi 2/6 = disederhanain jadi 1/3."},
+
+  {cat:"Penalaran Matematika", q:"4 pekerja selesai dalam 6 hari. Kalau 8 pekerja (kerja sama cepat), berapa hari?",
+   opts:["12 hari","6 hari","3 hari","4 hari"],
+   ans:2,
+   exp:"Total kerjaan = 4 × 6 = 24 'hari-orang'. Kalau 8 pekerja: 24 ÷ 8 = 3 hari. Makin banyak orang, makin cepat."},
+
+  {cat:"Penalaran Matematika", q:"2 buku + 1 pulpen = Rp25.000. Harga 1 buku Rp10.000. Harga 1 pulpen?",
+   opts:["Rp5.000","Rp10.000","Rp15.000","Rp2.500"],
+   ans:0,
+   exp:"2 buku = 2 × 10.000 = 20.000. Sisanya buat pulpen: 25.000 − 20.000 = Rp5.000."},
+
+  {cat:"Penalaran Matematika", q:"Median (nilai tengah) dari data 3, 7, 5, 9, 1 adalah...",
+   opts:["5","7","9","3"],
+   ans:0,
+   exp:"Urutin dulu: 1, 3, 5, 7, 9. Yang di tengah (nomor 3) = 5. Median = angka tengah, tapi HARUS diurutin dulu!"},
+
+  /* ---- Tambahan: Literasi Bahasa Indonesia ---- */
+  {cat:"Literasi Bahasa Indonesia", q:"Kata 'krusial' paling dekat artinya dengan...",
+   opts:["Sangat penting","Tidak penting","Cepat","Murah"],
+   ans:0,
+   exp:"Krusial = sangat penting / menentukan. Contoh: 'Keputusan itu krusial' = keputusan yang sangat penting."},
+
+  {cat:"Literasi Bahasa Indonesia", q:"'Sampah plastik membutuhkan waktu ratusan tahun untuk terurai. Karena itu, banyak negara mengurangi pemakaian plastik sekali pakai.' Kata 'karena itu' menunjukkan...",
+   opts:["Pertentangan","Sebab-akibat","Pilihan","Contoh"],
+   ans:1,
+   exp:"Kalimat pertama = sebab (plastik lama terurai). Kalimat kedua = akibat (negara kurangi plastik). 'Karena itu' = sebab-akibat. Kenapa dulu, due to that."},
+
+  {cat:"Literasi Bahasa Indonesia", q:"Kata baku yang benar adalah...",
+   opts:["praktek","praktekkan","praktik","praktiq"],
+   ans:2,
+   exp:"Yang baku versi KBBI: 'praktik'. Yang sering salah tulis: praktek. Ingat: yang bener pakai 'i'."},
+
+  {cat:"Literasi Bahasa Indonesia", q:"'Belajar secara rutin lebih baik daripada belajar semalam suntuk sebelum ujian.' Simpulan kalimat ini...",
+   opts:["Belajar semalam suntuk paling bagus","Belajar rutin lebih baik daripada belajar mendadak","Belajar tidak perlu","Ujian itu sulit"],
+   ans:1,
+   exp:"Kalimatnya udah bilang jelas: rutin LEBIH BAIK daripada semalam suntuk. Jadi simpulannya itu. Nggak usah dibolak-balik."},
+
+  /* ---- Tambahan: Literasi Bahasa Inggris ---- */
+  {cat:"Literasi Bahasa Inggris", q:"'Reading every day improves your vocabulary.' The main idea is...",
+   opts:["Reading daily makes vocabulary better","Vocabulary is hard","Reading is boring","Daily activities are busy"],
+   ans:0,
+   exp:"Kalimatnya cuma satu: 'reading every day' (baca tiap hari) → 'improves vocabulary' (nambah kosakata). Jadi ide utamanya itu."},
+
+  {cat:"Literasi Bahasa Inggris", q:"The word 'crucial' is closest in meaning to...",
+   opts:["Very important","Useless","Boring","Cheap"],
+   ans:0,
+   exp:"'Crucial' = sangat penting, menentukan. Sama kayak 'important' tapi lebih kuat."},
+
+  {cat:"Literasi Bahasa Inggris", q:"Choose the correct sentence:",
+   opts:["There is many books on the table","There are many books on the table","There are many book on the table","There is many book on the table"],
+   ans:1,
+   exp:"'Many books' itu banyak (jamak) → pakai 'are', bukan 'is'. Dan 'books' ditambah -s karena lebih dari satu."},
+
+  {cat:"Literasi Bahasa Inggris", q:"'Ani and Budi are students. They study together.' The word 'They' refers to...",
+   opts:["Students only","Ani and Budi","Together","Study"],
+   ans:1,
+   exp:"'They' = mereka. Siapa 'mereka'? Ani and Budi (dua orang yang disebut di kalimat sebelumnya)."},
+  /* ---- Pengetahuan Kuantitatif ---- */
+  {cat:"Pengetahuan Kuantitatif", q:"Nilai dari 2/3 + 1/6 adalah...",
+   opts:["3/9","1/2","5/6","2/9"], ans:2,
+   exp:"Bawahnya (penyebut) harus sama dulu. 2/3 = 4/6. Lalu 4/6 + 1/6 = 5/6. Kalau bawahnya belum sama, samain dulu — kayak nyamain ukuran gelas sebelum dituang."},
+
+  {cat:"Pengetahuan Kuantitatif", q:"Kalau x = 2, nilai x\u00b2 + 3x \u2212 4 adalah...",
+   opts:["4","6","8","10"], ans:1,
+   exp:"Ganti x jadi 2: 2\u00b2 = 4, 3\u00d72 = 6. Lalu 4 + 6 \u2212 4 = 6. Masukin angkanya satu-satu, jangan sekalian."},
+
+  {cat:"Pengetahuan Kuantitatif", q:"Keliling persegi panjang 40 cm dan panjangnya 12 cm. Lebarnya...",
+   opts:["8 cm","16 cm","10 cm","6 cm"], ans:0,
+   exp:"Keliling = 2 \u00d7 (panjang + lebar). Setengah dari 40 = 20, jadi panjang + lebar = 20. Lebar = 20 \u2212 12 = 8 cm."},
+
+  {cat:"Pengetahuan Kuantitatif", q:"Rata-rata 5 bilangan adalah 12. Jumlah kelima bilangan itu...",
+   opts:["50","55","60","72"], ans:2,
+   exp:"Rata-rata = total \u00f7 banyak data. Jadi total = rata-rata \u00d7 banyak data = 12 \u00d7 5 = 60."},
+
+  {cat:"Pengetahuan Kuantitatif", q:"Bilangan terkecil yang habis dibagi 6 dan 8 adalah...",
+   opts:["12","18","24","48"], ans:2,
+   exp:"Cari kelipatan 8: 8, 16, 24. Cek mana yang bisa dibagi 6: 24 \u00f7 6 = 4 (pas). 8 dan 16 tidak bisa dibagi 6. Jadi 24."},
+
+  /* ---- Pengetahuan & Pemahaman Umum ---- */
+  {cat:"Pengetahuan & Pemahaman Umum", q:"Kata \"mitigasi\" paling dekat artinya dengan...",
+   opts:["Pencegahan dini","Penanggulangan","Peningkatan","Penyebaran"], ans:1,
+   exp:"Mitigasi = usaha mengurangi risiko atau dampak buruk. Padanan Indonesianya: penanggulangan. Contoh: mitigasi banjir = usaha supaya dampak banjir lebih kecil."},
+
+  {cat:"Pengetahuan & Pemahaman Umum", q:"Antonim (lawan kata) dari \"konsisten\" adalah...",
+   opts:["Selaras","Berubah-ubah","Tetap","Sejalan"], ans:1,
+   exp:"Konsisten = tetap, tidak berubah-ubah. Lawannya ya berubah-ubah. Tiga pilihan lain malah sinonim (artinya sama), jadi gampang disingkirkan."},
+
+  {cat:"Pengetahuan & Pemahaman Umum", q:"Penulisan kata depan yang benar adalah...",
+   opts:["dirumah","di rumah","di-rumah","DIRUMAH"], ans:1,
+   exp:"Kata depan \"di\" yang menunjukkan tempat ditulis terpisah: di rumah, di sekolah, di pasar. Yang ditulis serangkai itu awalan kata kerja, misalnya \"dimakan\"."},
+
+  {cat:"Pengetahuan & Pemahaman Umum", q:"Arti peribahasa \"hemat pangkal kaya\" adalah...",
+   opts:["Orang kaya pasti hemat","Hidup hemat membuat kita kaya nanti","Hemat itu pelit","Uang harus disimpan di bank"], ans:1,
+   exp:"\"Pangkal\" artinya awal atau sumber. Jadi hemat itu sumber kekayaan: biasa hidup hemat, nanti jadi berkecukupan. Bukan berarti orang kaya pasti hemat."},
+
+  /* ---- Pemahaman Bacaan & Menulis ---- */
+  {cat:"Pemahaman Bacaan & Menulis", q:"\"Dia rajin belajar, ___ nilainya tetap jelek.\" Kata penghubung yang paling tepat...",
+   opts:["dan","karena","namun","sehingga"], ans:2,
+   exp:"Rajin belajar itu hal baik, nilainya jelek itu hal buruk — dua-duanya bertentangan. Kata penghubung untuk pertentangan: namun / tetapi / tapi."},
+
+  {cat:"Pemahaman Bacaan & Menulis", q:"Kalimat paling efektif adalah...",
+   opts:["Adanya kenaikan harga membuat masyarakat resah.","Kenaikan harga membuat masyarakat resah.","Adanya kenaikan harga membuat resah masyarakat.","Kenaikan harga membuat masyarakat menjadi resah sekali."], ans:1,
+   exp:"Kata \"adanya\" tidak perlu — buang saja, kalimatnya tetap jelas. Dan \"menjadi resah sekali\" dobel (menjadi + sekali), jadi pilihan D juga boros. Yang paling ringkas dan jelas: B."},
+
+  {cat:"Pemahaman Bacaan & Menulis", q:"Penulisan kalimat yang benar menurut ejaan adalah...",
+   opts:["Ibu membeli sayur dipasar.","Ibu membeli sayur di pasar.","Ibu membeli sayur di-pasar.","ibu membeli sayur di pasar."], ans:1,
+   exp:"\"di\" sebagai kata depan tempat ditulis terpisah (di pasar), dan huruf pertama nama orang \"Ibu\" ditulis kapital di awal kalimat. Jadi yang benar: B."},
+
+  {cat:"Pemahaman Bacaan & Menulis", q:"\"Penelitian itu ___ hasil yang menarik.\" Kata baku yang tepat...",
+   opts:["menunjukan","menunjukkan","nunjukin","ditunjukan"], ans:1,
+   exp:"Kata dasarnya \"tunjuk\", dapat awalan me- dan akhiran -kan: menunjukkan (pakai dua k, satu dari tunjuk satu dari -kan). Bentuk \"menunjukan\" sering dipakai tapi tidak baku."}
+];
+
+/* ---------- rencana ---------- */
+const PLAN = [
+ {w:1, tema:"Kenalan sama soal", target:"Biar otak terbiasa duduk 25 menit. Salah itu wajar.",
+  hari:[["Senin","10 soal Penalaran Umum, santai. Baca pembahasannya walau jawabanmu benar.",20],
+        ["Selasa","8 soal Penalaran Matematika. Coret-coret di kertas, jangan ngitung di kepala.",20],
+        ["Rabu","8 soal Literasi Bahasa Indonesia.",20],
+        ["Kamis","8 soal Literasi Bahasa Inggris. Catat 3 kata baru.",20],
+        ["Jumat","Ulang 5 soal yang kemarin salah.",15],
+        ["Sabtu","Cuma baca bagian 'Strategi biar gak panik'. Santai.",10]]},
+
+ {w:2, tema:"Logika: semua / sebagian / jika-maka", target:"Kuasai 3 pola ini, soal penalaran jadi gampang.",
+  hari:[["Senin","10 soal Penalaran Umum. Tandai kata kunci: semua, sebagian, jika, maka.",20],
+        ["Selasa","Hafalin 3 pola: semua = pasti, sebagian = mungkin, jika-maka = hati-hati jebakan.",15],
+        ["Rabu","10 soal Penalaran Umum lagi, target 70% benar.",20],
+        ["Kamis","6 soal Matematika (persen & harga).",20],
+        ["Jumat","Tulis 3 baris: 'kesalahan aku minggu ini'.",15],
+        ["Sabtu","5 soal santai.",10]]},
+
+ {w:3, tema:"Baca teks, cari ide pokok", target:"Baca pertanyaan dulu, baru teksnya.",
+  hari:[["Senin","8 soal LBI. Baca pertanyaannya DULU sebelum teks.",20],
+        ["Selasa","5 soal LBI. Tandai kalimat yang jadi kunci jawaban.",20],
+        ["Rabu","8 soal Literasi Inggris. Cari kata penghubung: but, however, although.",20],
+        ["Kamis","6 soal Penalaran Umum biar logika gak lupa.",15],
+        ["Jumat","Baca 1 berita pendek, tulis ide pokoknya 1 kalimat.",20],
+        ["Sabtu","5 soal campur.",10]]},
+
+ {w:4, tema:"Hitung dasar: persen, pecahan, perbandingan", target:"Ini dipakai di hampir semua soal matematika SNBT.",
+  hari:[["Senin","10 soal Matematika: diskon & persen.",20],
+        ["Selasa","Latih ubah pecahan ke persen (1/4=25%, 1/5=20%). Tes sendiri 5 soal.",20],
+        ["Rabu","8 soal perbandingan.",20],
+        ["Kamis","10 soal Matematika campur.",20],
+        ["Jumat","Catat 5 rumus yang paling sering muncul.",15],
+        ["Sabtu","Ulang 5 soal yang salah minggu ini.",10]]},
+
+ {w:5, tema:"Soal cerita = ubah jadi rumus", target:"Tulis 'diketahui' dan 'dicari' tiap soal. Otak jadi nggak bingung.",
+  hari:[["Senin","10 soal Penalaran Matematika. Tulis diketahui/dicari tiap soal.",25],
+        ["Selasa","6 soal cerita + 5 soal Penalaran Umum.",20],
+        ["Rabu","8 soal Matematika. Stuck > 2 menit? Lihat pembahasan, lalu tulis ulang.",20],
+        ["Kamis","8 soal Literasi Inggris.",20],
+        ["Jumat","Ulang 10 soal Matematika yang pernah salah.",25],
+        ["Sabtu","5 soal bebas.",10]]},
+
+ {w:6, tema:"Bahasa Inggris: kata & pola kalimat", target:"Ini tabungan poin paling cepat naik.",
+  hari:[["Senin","8 soal LBIng. Catat minimal 5 kata baru.",20],
+        ["Selasa","Baca ulang kata baru tadi. Ulang 3x biar nempel.",15],
+        ["Rabu","8 soal LBIng lagi. Fokus grammar: she goes, there are, they study.",20],
+        ["Kamis","10 soal Penalaran Umum.",20],
+        ["Jumat","Baca teks Inggris pendek 2x, tulis ringkasannya 3 kalimat.",20],
+        ["Sabtu","5 soal santai.",10]]},
+
+ {w:7, tema:"Campuran + mulai pakai timer", target:"Biasain dikejar waktu, tapi jangan panik.",
+  hari:[["Senin","15 soal campur, timer 25 menit.",25],
+        ["Selasa","10 soal Penalaran Umum + 10 Matematika, santai.",30],
+        ["Rabu","10 soal literasi (LBI/LBIng).",20],
+        ["Kamis","Ulang soal yang salah hari Senin.",20],
+        ["Jumat","Bikin 'lembar dosa': daftar kesalahan yang paling sering kamu ulang.",15],
+        ["Sabtu","5 soal santai.",10]]},
+
+ {w:8, tema:"Nalar tingkat sedang: pola, negasi, silogisme", target:"Soal SNBT asli banyak yang tipe ini.",
+  hari:[["Senin","10 soal Penalaran Umum tipe pola angka.",20],
+        ["Selasa","10 soal tipe 'jika... maka' dan negasi.",20],
+        ["Rabu","10 soal Matematika aljabar sederhana (cari x).",20],
+        ["Kamis","10 soal Literasi Inggris.",20],
+        ["Jumat","Ulang 10 soal campur dari 'lembar dosa'.",25],
+        ["Sabtu","5 soal santai.",10]]},
+
+ {w:9, tema:"Literasi Inggris teks panjang", target:"Baca pertanyaan dulu, cari kalimat yang cocok.",
+  hari:[["Senin","10 soal LBIng.",25],
+        ["Selasa","10 soal LBI.",20],
+        ["Rabu","10 soal Penalaran Umum.",20],
+        ["Kamis","10 soal Matematika.",20],
+        ["Jumat","Baca 1 teks Inggris, tulis maksud penulis dalam 2 kalimat.",20],
+        ["Sabtu","5 soal santai.",10]]},
+
+ {w:10, tema:"Beresin kesalahan sendiri", target:"Nilai naik paling cepat dari soal yang PERNAH SALAH, bukan soal baru.",
+  hari:[["Senin","Buka 'lembar dosa'. Kerjakan lagi 15 soal yang pernah salah.",25],
+        ["Selasa","10 soal Matematika.",20],
+        ["Rabu","10 soal Penalaran Umum.",20],
+        ["Kamis","10 soal literasi.",20],
+        ["Jumat","Tes mini 20 soal, timer 25 menit.",25],
+        ["Sabtu","Cuma baca catatan rumus. Santai.",10]]},
+
+ {w:11, tema:"Simulasi setengah ujian", target:"Latih otak tahan lama & gak stuck di 1 soal.",
+  hari:[["Senin","20 soal campur, timer 30 menit. Kalau 2 menit gak ketemu, tandai & lanjut.",30],
+        ["Selasa","Bahas hasil simulasi. Catat 3 kesalahan utama.",20],
+        ["Rabu","20 soal campur lagi. Target nilai lebih tinggi dari Senin.",30],
+        ["Kamis","10 Matematika + 10 Penalaran Umum.",25],
+        ["Jumat","15 soal literasi.",20],
+        ["Sabtu","5 soal santai.",10]]},
+
+ {w:12, tema:"Simulasi penuh + jaga kondisi", target:"Di minggu ini yang penting bukan belajar baru, tapi tidur dan ketenangan.",
+  hari:[["Senin","30 soal campur, timer 40 menit.",40],
+        ["Selasa","Bahas total, tulis strategi buat hari-H (urutan ngerjain, kapan nebak).",20],
+        ["Rabu","30 soal campur lagi, timer 40 menit.",40],
+        ["Kamis","Baca 'lembar dosa' + 10 soal ringan.",20],
+        ["Jumat","Simulasi kecil 20 soal, santai.",25],
+        ["Sabtu","TIDAK belajar. Tidur cukup, jalan-jalan.",0]]}
+];
+
+/* ================= LOGIKA ================= */
+const el = id => document.getElementById(id);
+const LETTERS = ["A","B","C","D"];
+
+let idx = 0;
+let answered = false;
+const stats = {};
+SOAL.forEach(s => {
+  if (!stats[s.cat]) stats[s.cat] = {benar: 0, total: 0};
+  stats[s.cat].total++;
+});
+
+el("factSoal").textContent = SOAL.length;
+
+function renderQuestion(){
+  const s = SOAL[idx];
+  answered = false;
+
+  el("qCat").textContent = s.cat;
+  el("qCounter").textContent = String(idx + 1).padStart(2, "0") + " / " + SOAL.length;
+  el("qProg").style.width = (idx / SOAL.length * 100) + "%";
+  el("qText").textContent = s.q;
+  el("qExpl").classList.remove("show");
+  el("nextBtn").disabled = true;
+  el("nextBtn").textContent = (idx === SOAL.length - 1) ? "Lihat hasil" : "Lanjut";
+
+  const box = el("qOpts");
+  box.innerHTML = "";
+  s.opts.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.type = "button";
+    b.innerHTML = `<span class="key">${LETTERS[i]}</span>
+                   <span class="txt">${o}</span>
+                   <span class="mark">${i === s.ans ? "benar" : "salah"}</span>`;
+    b.onclick = () => pick(i, b);
+    box.appendChild(b);
+  });
+}
+
+function pick(i, btn){
+  if (answered) return;
+  answered = true;
+  const s = SOAL[idx];
+  const all = [...document.querySelectorAll("#qOpts .opt")];
+  all.forEach(x => x.disabled = true);
+
+  if (i === s.ans){
+    btn.classList.add("correct");
+    stats[s.cat].benar++;
+  } else {
+    btn.classList.add("wrong");
+    all[s.ans].classList.add("correct");
+  }
+
+  el("qExplText").innerHTML = s.exp;
+  el("qExpl").classList.add("show");
+  el("nextBtn").disabled = false;
+  el("nextBtn").focus();
+}
+
+function next(){
+  idx++;
+  if (idx < SOAL.length) renderQuestion();
+  else finish();
+}
+
+function finish(){
+  el("qCat").textContent = "Selesai";
+  el("qCounter").textContent = SOAL.length + " / " + SOAL.length;
+  el("qProg").style.width = "100%";
+  el("qText").textContent = "";
+  el("qOpts").innerHTML = "";
+  el("qExpl").classList.remove("show");
+  el("nextBtn").disabled = true;
+  el("nextBtn").textContent = "Selesai";
+
+  const totalBenar = Object.values(stats).reduce((a, c) => a + c.benar, 0);
+  const pct = Math.round(totalBenar / SOAL.length * 100);
+  el("finalScore").textContent = pct + "%";
+  el("finalMsg").textContent = totalBenar + " benar dari " + SOAL.length + " soal";
+  el("resOf").textContent = "semua bagian";
+
+  const body = el("catBody");
+  body.innerHTML = "";
+  for (const cat in stats){
+    const p = Math.round(stats[cat].benar / stats[cat].total * 100);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${cat}</td>
+      <td class="n">${stats[cat].benar}</td>
+      <td class="n">${stats[cat].total}</td>
+      <td class="n">${p}%</td>`;
+    body.appendChild(tr);
+  }
+  el("resultCard").classList.add("show");
+  el("resultCard").scrollIntoView({block: "start", behavior: "smooth"});
+}
+
+function resetQuiz(){
+  idx = 0;
+  for (const cat in stats) stats[cat].benar = 0;
+  el("resultCard").classList.remove("show");
+  renderQuestion();
+}
+
+/* navigasi bawah-tab */
+document.querySelectorAll(".tabbtn").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".tabbtn").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    el(b.dataset.tab).classList.add("active");
+    if (b.dataset.tab === "belajar") window.scrollTo({top: 0, behavior: "auto"});
+    else el(b.dataset.tab).scrollIntoView({block: "start", behavior: "instant"});
+  };
+});
+
+el("nextBtn").onclick = next;
+el("resetBtn").onclick = resetQuiz;
+
+/* keyboard: 1-4 pilih, Enter lanjut */
+document.addEventListener("keydown", e => {
+  if (!el("latihan").classList.contains("active")) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+  const tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "textarea") return;
+
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= 4 && !answered){
+    const opt = document.querySelectorAll("#qOpts .opt")[n - 1];
+    if (opt) opt.click();
+    return;
+  }
+  if (e.key === "Enter" && answered && !el("nextBtn").disabled){
+    e.preventDefault();
+    next();
+  }
+});
+
+/* ---------- rencana ---------- */
+const PLAN_KEY = "snbt_plan_v1";
+let planDone = {};
+try { planDone = JSON.parse(localStorage.getItem(PLAN_KEY) || "{}"); } catch(e) { planDone = {}; }
+function savePlan(){ try { localStorage.setItem(PLAN_KEY, JSON.stringify(planDone)); } catch(e){} }
+
+function renderPlan(){
+  const box = el("planList");
+  box.innerHTML = "";
+  let total = 0;
+
+  PLAN.forEach((wk, wi) => {
+    total += wk.hari.length;
+    const card = document.createElement("section");
+    card.className = "week";
+    card.innerHTML = `<div class="week-head">
+        <span class="wknum">M${String(wk.w).padStart(2, "0")}</span>
+        <h3>${wk.tema}</h3>
+      </div>
+      <div class="target">${wk.target}</div>`;
+
+    const days = document.createElement("div");
+    days.className = "days";
+    wk.hari.forEach((h, hi) => {
+      const key = wi + "-" + hi;
+      const row = document.createElement("div");
+      row.className = "day" + (planDone[key] ? " done" : "");
+      row.innerHTML = `<input type="checkbox" id="p_${key}" ${planDone[key] ? "checked" : ""}>
+        <label for="p_${key}"><span class="dname">${h[0]}</span>${h[1]}</label>
+        <span class="hr">${h[2] ? h[2] + " mnt" : "libur"}</span>`;
+      const cb = row.querySelector("input");
+      cb.onchange = () => {
+        planDone[key] = cb.checked;
+        savePlan();
+        row.classList.toggle("done", cb.checked);
+        updatePlanBar(total);
+      };
+      days.appendChild(row);
+    });
+    card.appendChild(days);
+    box.appendChild(card);
+  });
+  window.__planTotal = total;
+  updatePlanBar(total);
+}
+
+function updatePlanBar(total){
+  const t = total || window.__planTotal || 72;
+  let done = 0;
+  PLAN.forEach((wk, wi) => wk.hari.forEach((h, hi) => { if (planDone[wi + "-" + hi]) done++; }));
+  el("planCount").textContent = done + " / " + t + " tugas";
+  el("planProg").style.width = Math.round(done / t * 100) + "%";
+}
+
+el("planReset").onclick = () => {
+  if (confirm("Reset semua centang?")){ planDone = {}; savePlan(); renderPlan(); }
+};
+
+renderQuestion();
+renderPlan();
+</script>
+<script>
+document.querySelectorAll("[data-goto]").forEach(el => {
+  el.addEventListener("click", () => {
+    const b = document.querySelector('.tabbtn[data-tab="' + el.getAttribute("data-goto") + '"]');
+    if (b) b.click();
+  });
+});
+</script>
+</body>
+</html>
